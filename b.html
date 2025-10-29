@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Education-Backbone — Akramul Hoque </title>
+
+  <!-- Google Font for Bengali -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1: linear-gradient(135deg,#FFDEE9 0%, #B5FFFC 100%);
+      --card-bg: rgba(255,255,255,0.85);
+      --accent1: #ff758c;
+      --accent2: #6ee7b7;
+      --accent3: #7dd3fc;
+      --text: #0b1020;
+      --muted: #425066;
+      --max-width: 960px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--text);
+      background: var(--bg1);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.7;
+    }
+    
+    /* 🔹 পুরো ছবিটা সম্পূর্ণভাবে দেখানোর জন্য ব্যাকগ্রাউন্ড সেটিং */
+body {
+  background-image: url("https://i.postimg.cc/HxQfGcyh/file-000000004ad461fa970702e3b42c3442.png");
+  background-size: contain;        /* পুরো ছবিটা দেখা যাবে */
+  background-position: center;     /* মাঝখানে থাকবে */
+  background-repeat: no-repeat;    /* রিপিট করবে না */
+  background-attachment: fixed;    /* স্ক্রল করলেও স্থির থাকবে */
+  background-color: #f2f8ff;       /* ছবি না থাকা জায়গায় হালকা রঙ */
+}
+
+    .page {
+      max-width: var(--max-width);
+      margin: 36px auto;
+      padding: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.78));
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgba(16,24,40,0.12);
+      border: 1px solid rgba(255,255,255,0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative header stripe */
+    .header {
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .logo {
+      width:76px;
+      height:76px;
+      border-radius:50%;
+      background: conic-gradient(from 120deg, var(--accent1), var(--accent2), var(--accent3));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:900;
+      font-size:22px;
+      box-shadow: 0 6px 18px rgba(125,211,252,0.18);
+    }
+    .title-wrap h1{
+      margin:0;
+      font-size:28px;
+      letter-spacing:0.2px;
+    }
+    .title-wrap p{ margin:4px 0 0 0; color:var(--muted); font-size:14px; }
+
+    /* hero quote */
+    .hero {
+      margin: 18px 0 26px;
+      padding: 16px;
+      background: linear-gradient(90deg, rgba(255,117,140,0.08), rgba(125,211,252,0.06));
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.03);
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+    .hero .symbol{
+      font-size:28px;
+      font-weight:800;
+      color:var(--accent1);
+      width:48px;
+      height:48px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:10px;
+      background:rgba(255,117,140,0.08);
+    }
+    .hero p { margin:0; font-size:15px; color:var(--text); }
+
+    article {
+      font-size:16px;
+      color:var(--text);
+    }
+
+    /* drop cap for the first paragraph */
+    article p:first-of-type::first-letter {
+      float:left;
+      font-size:46px;
+      line-height:38px;
+      padding-right:10px;
+      font-weight:800;
+      color:var(--accent1);
+    }
+
+    /* story sections */
+    .story p { margin: 12px 0; text-align: justify; text-justify: inter-word; }
+    .story blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 6px solid rgba(125,211,252,0.8);
+      background: rgba(125,211,252,0.03);
+      border-radius:8px;
+      color:var(--muted);
+    }
+
+    /* key-messages panel */
+    .insight {
+      margin-top:22px;
+      padding:16px;
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      align-items:center;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.6));
+      border: 1px dashed rgba(0,0,0,0.04);
+    }
+    .chip {
+      flex:1 1 250px;
+      min-width:220px;
+      padding:14px;
+      border-radius:10px;
+      background: linear-gradient(135deg, rgba(255,117,140,0.06), rgba(125,211,252,0.04));
+      box-shadow: 0 6px 18px rgba(11,16,32,0.03);
+    }
+    .chip h3 { margin:0 0 6px 0; font-size:16px; }
+    .chip p { margin:0; color:var(--muted); font-size:14px; }
+
+    .divider {
+      text-align:center;
+      color:var(--muted);
+      margin:22px 0;
+    }
+
+    /* footer */
+    footer {
+      margin-top:26px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .meta { color:var(--muted); font-size:13px; }
+    .cta {
+      background: linear-gradient(90deg,var(--accent3),var(--accent2));
+      color:#032; padding:10px 14px; border-radius:10px; font-weight:700; text-decoration:none;
+      box-shadow: 0 8px 22px rgba(45,212,191,0.08);
+    }
+
+    /* small screens */
+    @media (max-width:660px){
+      .header { gap:12px; }
+      .logo { width:62px; height:62px; font-size:18px; }
+      article p:first-of-type::first-letter { font-size:40px; line-height:34px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" role="main" aria-labelledby="main-title">
+
+    <header class="header">
+      <div class="logo" aria-hidden="true">EB</div>
+      <div class="title-wrap">
+        <h1 id="main-title"> Education-Backbone</h1>
+        <p>Creation: <b>AKRAMUL HOQUE</b>  — Child education and talent recognition</p>
+      </div>
+    </header>
+
+    <div class="hero" role="note" aria-label="মোটিভেশনাল কোট">
+      <div class="symbol">✦</div>
+      <p><strong> Note:</strong> Every child has a unique talent — our job is to find it and guide it, not force it into a socket.</p>
+    </div>
+
+    <!-- Article content (আপনার আপলোড করা গল্প অনুবর্তীভাবে বিন্যাস করা হল) -->
+    <article class="story" aria-describedby="source-note">
+      <p>The king of the jungle, the lion, beat his drum and announced - "No child should be left illiterate. Proper education must be ensured for everyone."</p>
+
+      <p>All children should be sent to school. Upon completion of their studies, everyone should be given certificates and medals.</p>
+
+      <p>All the children have been admitted to the school. Rajamashai's own school, everyone will be given proper education. The " Universal Education Campaign" has begun!</p>
+
+      <p>The baby elephant came to school. The baby monkey, fish, turtle, cat, camel, giraffe — all of them reached school. The study began with great fanfare. The "First Unit Test" was — the baby elephant fell.</p>
+
+      <blockquote>— "Failed in which subject??" the elephant asked. — "Failed in the subject 'Tree Climbing'."</blockquote>
+
+      <p>The elephant was deeply worried. His son was lost? This was unacceptable. He had to find a good tutor.</p>
+
+      <p>The elephant now has only one tension — no matter what, he has to teach his son how to climb trees; he has to make him a topper in 'tree climbing'.</p>
+
+      <p>The final results showed that the babies of elephants, camels, giraffes, and fish were all losers; the baby monkey was the topper. The baby monkey was awarded a medal on a public stage.</p>
+
+      <p>Elephants, camels, and giraffes beat their own children terribly. So much tuition, so much expense, yet the disrespect — they couldn't bear it.</p>
+
+      <p>Extremely humiliated, they met the old fox on their way back and told him the story. The fox suggested that everyone use their own abilities: the elephant should use its trunk to steal fruit, the camel should use its long neck, and the fish should be admitted to the school of the river so that it can swim and do great things.</p>
+
+      <p><b>Comment section — Remember: Education is for your child, not child for the education. Every child has some talent; it is our responsibility to find it, and show it the right path.</b></p>
+    </article>
+
+    <div class="insight" aria-hidden="false">
+      <div class="chip">
+        <h3>What did I learn?</h3>
+        <p>Our expectations for children should be realistic and talent-based — forcing them to conform to someone else's standards is very harmful.</p>
+      </div>
+
+      <div class="chip">
+        <h3>Tips for parents</h3>
+        <p>You build their abilities by making them laugh, encouraging them, and teaching them according to their interests and abilities — don't force them.</p>
+      </div>
+
+      <div class="chip">
+        <h3>The value of education</h3>
+        <p>Education is not just about the amount of knowledge imparted - morality, humanity, and character building are the real backbone.</p>
+      </div>
+    </div>
+
+    <div class="divider">――――――</div>
+
+    <footer>
+      <div class="meta">Original text: "Education-Backbone" — Ekramul Haque. (Retrieved from your uploaded file). 1</div>
+      <a class="cta" href="#" onclick="window.print(); return false;" aria-label="প্রিন্ট করুন">Print/Save the page.</a>
+    </footer>
+  </main>
+
+  <!-- small accessibility script to focus heading on load for screen readers -->
+  <script>
+    window.addEventListener('load', function(){
+      var h = document.getElementById('main-title');
+      if(h) { h.setAttribute('tabindex','-1'); h.focus(); }
+    });
+  </script>
+   <style>
+ 
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #006a4e20, #c8102e10), 
+                  url('https://i.postimg.cc/wxLWRnsF/img-2-1761505243868.jpg') 
+                  center/cover no-repeat fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: auto;
+    }
+
+    .profile {
+      text-align: center;
+    }
+
+    .profile img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 5px solid #c8102e; /* লাল বর্ডার */
+      box-shadow: 0 0 20px rgba(0,106,78,0.7); /* সবুজ হালকা আলো */
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .profile img:hover {
+      transform: scale(1.1);
+    }
+
+    .profile h3 {
+      color: #006a4e; /* সবুজ রঙ */
+      margin-top: 12px;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+  </style>
+  <div class="profile">
+    <img src="https://i.postimg.cc/wxLWRnsF/img-2-1761505243868.jpg" alt="CH Hridoy">
+    <h3>AKRAMUL HOQUE </h3>
+    
+    <!-- 🔰 Contact & Social Links Section -->
+<div class="social-icons">
+  <a href="mailto:hridoyakramulhouqe@gmail.com" target="_blank" title="Email">
+    <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email">
+  </a>
+  <a href="https://www.facebook.com/akramul.hoque.post" target="_blank" title="Facebook">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+  </a>
+  <a href="https://www.instagram.com/chhridoy0204?igsh=MTZkMjQxN283ZThrYQ==" target="_blank" title="Instagram">
+    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+  </a>
+  <a href="https://www.linkedin.com/in/akramul-hoque-59097338a" target="_blank" title="LinkedIn">
+    <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn">
+  </a>
+  <a href="https://wa.me/qr/YYV3EQHHV5KPJ1" target="_blank" title="WhatsApp">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+  </a>
+  <a href="https://youtube.com/@akramulhoquehridoy?si=38bu-1npxEwGlw6H" target="_blank" title="YouTube">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+  </a>
+  
+  <!-- 🔹 Discord -->
+<a href="https://discordapp.com/users/1429278284348395640" target="_blank" title="Discord">
+  <img src="https://cdn-icons-png.flaticon.com/512/5968/5968756.png" alt="Discord">
+</a>
+
+<!-- 🔹 IMO -->
+<a href="https://t.me/chhridoy0204" target="_blank" title="IMO">
+  <img src="https://cdn-icons-png.flaticon.com/512/906/906377.png" alt="IMO">
+</a>
+  <a href="https://s.imoim.net/3xvgS2" target="_blank" title="IMO">
+    <img src="https://i.ibb.co/MGLrV1m/imo-icon.png" alt="IMO">
+  </a>
+  
+</div>
+
+<style>
+  .social-icons {
+    text-align: center;
+    margin-top: 20px;
+  }
+  .social-icons a {
+    display: inline-block;
+    margin: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .social-icons img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 8px rgba(0,106,78,0.5);
+    border: 2px solid #fff;
+  }
+  .social-icons a:hover img {
+    transform: scale(1.15);
+    box-shadow: 0 0 15px rgba(200,16,46,0.8);
+  }
+</style>
+
+
+  </div>
+</body>
+</html>
